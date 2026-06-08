@@ -8,6 +8,7 @@ from typing import List, Optional
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import HTMLResponse  # <-- Импортируем HTMLResponse
 from pydantic import BaseModel
 import uvicorn
 
@@ -261,7 +262,7 @@ def login(login_data: LoginRequest):
         return {"access_token": token}
 
 # ---------- ВСТРОЕННЫЙ ФРОНТЕНД (HTML/JS) ----------
-@app.get("/")
+@app.get("/", response_class=HTMLResponse)  # <-- Явно указываем, что возвращаем HTML
 def frontend():
     return """
 <!DOCTYPE html>
